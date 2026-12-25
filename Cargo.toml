@@ -1,0 +1,23 @@
+[package]
+name = "turn-voices"
+version = "1.0.0"
+edition = "2021"
+description = "Reads text aloud into WAV files with the Kokoro voices"
+license = "GPL-3.0-or-later"
+publish = false
+
+# Its own workspace: this program is separate from Turn, and shares no code with it.
+[workspace]
+
+[dependencies]
+# Statically linked, so the program is one file. The static libraries bring
+# ONNX Runtime and eSpeak NG (GPL-3.0-or-later, the reason for this program's licence).
+sherpa-onnx = "=1.13.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true

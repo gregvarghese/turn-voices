@@ -1,0 +1,4 @@
+# sherpa-onnx's static Windows libraries use the static C runtime (/MT), so
+# this program must too. Applies only when Cargo runs from this folder.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]
